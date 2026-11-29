@@ -19,7 +19,7 @@ final class SamplerParentBased implements ComponentProvider {
 
     /**
      * @param array{
-     *     root: ComponentPlugin<Sampler>,
+     *     root: ?ComponentPlugin<Sampler>,
      *     remote_parent_sampled: ?ComponentPlugin<Sampler>,
      *     remote_parent_not_sampled: ?ComponentPlugin<Sampler>,
      *     local_parent_sampled: ?ComponentPlugin<Sampler>,
@@ -28,7 +28,7 @@ final class SamplerParentBased implements ComponentProvider {
      */
     public function createPlugin(array $properties, Context $context): Sampler {
         return new ParentBasedSampler(
-            root: $properties['root']->create($context),
+            root: $properties['root']?->create($context) ?? new AlwaysOnSampler(),
             remoteParentSampled: $properties['remote_parent_sampled']?->create($context) ?? new AlwaysOnSampler(),
             remoteParentNotSampled: $properties['remote_parent_not_sampled']?->create($context) ?? new AlwaysOffSampler(),
             localParentSampled: $properties['local_parent_sampled']?->create($context) ?? new AlwaysOnSampler(),
@@ -40,7 +40,7 @@ final class SamplerParentBased implements ComponentProvider {
         $node = $builder->arrayNode('parent_based');
         $node
             ->children()
-                ->append($registry->component('root', Sampler::class)->isRequired())
+                ->append($registry->component('root', Sampler::class))
                 ->append($registry->component('remote_parent_sampled', Sampler::class))
                 ->append($registry->component('remote_parent_not_sampled', Sampler::class))
                 ->append($registry->component('local_parent_sampled', Sampler::class))
