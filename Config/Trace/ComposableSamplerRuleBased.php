@@ -99,6 +99,7 @@ final class ComposableSamplerRuleBased implements ComponentProvider {
         $node
             ->children()
                 ->arrayNode('rules')
+                    ->requiresAtLeastOneElement()
                     ->arrayPrototype()
                         ->children()
                             ->arrayNode('attribute_values')
