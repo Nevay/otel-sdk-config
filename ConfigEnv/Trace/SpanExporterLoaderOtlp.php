@@ -19,6 +19,7 @@ use OpenTelemetry\API\Configuration\ConfigEnv\EnvComponentLoaderRegistry;
 use OpenTelemetry\API\Configuration\ConfigEnv\EnvResolver;
 use OpenTelemetry\API\Configuration\Context;
 use function parse_url;
+use function rtrim;
 use const PHP_URL_SCHEME;
 
 /**
@@ -53,7 +54,7 @@ final class SpanExporterLoaderOtlp implements EnvComponentLoader {
             'grpc' => null,
         };
         $endpoint = $format
-            ? $env->string('OTEL_EXPORTER_OTLP_TRACES_ENDPOINT') ?? ($env->string('OTEL_EXPORTER_OTLP_ENDPOINT') ?? 'http://localhost:4318') . '/v1/traces'
+            ? $env->string('OTEL_EXPORTER_OTLP_TRACES_ENDPOINT') ?? rtrim($env->string('OTEL_EXPORTER_OTLP_ENDPOINT') ?? 'http://localhost:4318', '/') . '/v1/traces'
             : $env->string('OTEL_EXPORTER_OTLP_TRACES_ENDPOINT') ?? $env->string('OTEL_EXPORTER_OTLP_ENDPOINT') ?? 'http://localhost:4317';
         $compression = $env->string('OTEL_EXPORTER_OTLP_TRACES_COMPRESSION') ?? $env->string('OTEL_EXPORTER_OTLP_COMPRESSION');
         $headers = $env->map('OTEL_EXPORTER_OTLP_TRACES_HEADERS') ?? $env->map('OTEL_EXPORTER_OTLP_HEADERS') ?? [];
