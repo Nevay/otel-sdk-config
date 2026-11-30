@@ -16,7 +16,7 @@ use Symfony\Component\Config\Definition\Builder\NodeBuilder;
 final class ResourceDetectorEnv implements ComponentProvider {
 
     public function createPlugin(array $properties, Context $context): ResourceDetector {
-        return new ResourceDetector\EnvEntity();
+        return new ResourceDetector\EnvEntity($context->logger);
     }
 
     public function getConfig(ComponentProviderRegistry $registry, NodeBuilder $builder): ArrayNodeDefinition {
