@@ -787,7 +787,7 @@ final class OpenTelemetryConfiguration implements ComponentProvider {
                         ->children()
                             ->scalarNode('name')->isRequired()->validate()->always(Util::ensureString())->end()->end()
                             ->variableNode('value')->isRequired()->end()
-                            ->enumNode('type')->defaultNull()->values(['string', 'bool', 'int', 'double', 'string_array', 'bool_array', 'int_array', 'double_array'])->end()
+                            ->enumNode('type')->defaultNull()->values(['string', 'bool', 'int', 'double', 'string_array', 'bool_array', 'int_array', 'double_array', null])->end()
                         ->end()
                     ->end()
                 ->end()
