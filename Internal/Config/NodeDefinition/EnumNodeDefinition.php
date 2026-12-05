@@ -2,6 +2,7 @@
 namespace Nevay\OTelSDK\Configuration\Internal\Config\NodeDefinition;
 
 use Symfony\Component\Config\Definition\EnumNode;
+use function in_array;
 
 /**
  * @internal
@@ -12,6 +13,11 @@ final class EnumNodeDefinition extends \Symfony\Component\Config\Definition\Buil
     protected function instantiateNode(): EnumNode {
         $node = parent::instantiateNode();
 
-        return new EnumNode($this->name, $this->parent, $node->getValues(), $this->pathSeparator);
+        $values = $node->getValues();
+        if ($this->default && !in_array($this->defaultValue, $values, true)) {
+            $values[] = $this->defaultValue;
+        }
+
+        return new EnumNode($this->name, $this->parent, $values, $this->pathSeparator);
     }
 }
