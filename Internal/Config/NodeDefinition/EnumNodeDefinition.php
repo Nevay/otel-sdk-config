@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 namespace Nevay\OTelSDK\Configuration\Internal\Config\NodeDefinition;
 
-use Symfony\Component\Config\Definition\EnumNode;
+use Nevay\OTelSDK\Configuration\Internal\Config\Node\EnumNode;
 use function in_array;
 
 /**
