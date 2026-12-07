@@ -61,7 +61,10 @@ final class MetricExporterLoaderOtlp implements EnvComponentLoader {
         $endpoint = $format
             ? $env->string('OTEL_EXPORTER_OTLP_METRICS_ENDPOINT') ?? rtrim($env->string('OTEL_EXPORTER_OTLP_ENDPOINT') ?? 'http://localhost:4318', '/') . '/v1/metrics'
             : $env->string('OTEL_EXPORTER_OTLP_METRICS_ENDPOINT') ?? $env->string('OTEL_EXPORTER_OTLP_ENDPOINT') ?? 'http://localhost:4317';
-        $compression = $env->string('OTEL_EXPORTER_OTLP_METRICS_COMPRESSION') ?? $env->string('OTEL_EXPORTER_OTLP_COMPRESSION');
+        $compression = match ($env->enum('OTEL_EXPORTER_OTLP_METRICS_COMPRESSION', ['gzip', 'none']) ?? $env->enum('OTEL_EXPORTER_OTLP_COMPRESSION', ['gzip', 'none'])) {
+            'gzip' => 'gzip',
+            default => null,
+        };
         $headers = $env->map('OTEL_EXPORTER_OTLP_METRICS_HEADERS') ?? $env->map('OTEL_EXPORTER_OTLP_HEADERS') ?? [];
         $timeout = ($env->int('OTEL_EXPORTER_OTLP_METRICS_TIMEOUT') ?? $env->int('OTEL_EXPORTER_OTLP_TIMEOUT') ?? 10000) / 1e3;
         $temporalityResolver = match ($env->enum('OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE', ['cumulative', 'delta', 'lowmemory']) ?? 'cumulative') {
