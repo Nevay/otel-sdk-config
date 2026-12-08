@@ -71,6 +71,9 @@ final class ConfigurationFactory {
      * @throws Throwable if a cache file is given and a non-serializable component provider is used
      *
      * @see https://opentelemetry.io/docs/specs/otel/configuration/sdk/#parse
+     * @see https://opentelemetry.io/docs/specs/otel/configuration/data-model/#file-based-configuration-model
+     * @see https://opentelemetry.io/docs/specs/otel/configuration/data-model/#yaml-file-format
+     * @see https://opentelemetry.io/docs/specs/otel/configuration/data-model/#environment-variable-substitution for the substitution rules mandated by Parse
      */
     public function parseFile(
         string|array $file,
