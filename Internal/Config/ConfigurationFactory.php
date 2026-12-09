@@ -70,10 +70,10 @@ final class ConfigurationFactory {
      * @throws InvalidConfigurationException if the configuration is invalid
      * @throws Throwable if a cache file is given and a non-serializable component provider is used
      *
-     * @see https://opentelemetry.io/docs/specs/otel/configuration/sdk/#parse
-     * @see https://opentelemetry.io/docs/specs/otel/configuration/data-model/#file-based-configuration-model
-     * @see https://opentelemetry.io/docs/specs/otel/configuration/data-model/#yaml-file-format
-     * @see https://opentelemetry.io/docs/specs/otel/configuration/data-model/#environment-variable-substitution for the substitution rules mandated by Parse
+     * @see https://github.com/open-telemetry/opentelemetry-specification/blob/v1.63.0/specification/configuration/sdk.md#parse
+     * @see https://github.com/open-telemetry/opentelemetry-specification/blob/v1.63.0/specification/configuration/data-model.md#file-based-configuration-model
+     * @see https://github.com/open-telemetry/opentelemetry-specification/blob/v1.63.0/specification/configuration/data-model.md#yaml-file-format
+     * @see https://github.com/open-telemetry/opentelemetry-specification/blob/v1.63.0/specification/configuration/data-model.md#environment-variable-substitution for the substitution rules mandated by Parse
      */
     public function parseFile(
         string|array $file,

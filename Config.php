@@ -24,7 +24,7 @@ final class Config {
      * @return ConfigurationResult created SDK components
      * @throws Exception if the configuration is invalid
      *
-     * @see https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/
+     * @see https://github.com/open-telemetry/opentelemetry-specification/blob/v1.63.0/specification/configuration/sdk-environment-variables.md
      */
     public static function loadFromEnv(
         ?EnvReader $envReader = null,
@@ -46,7 +46,7 @@ final class Config {
      * @return ConfigurationResult created SDK components
      * @throws Exception if the configuration is invalid
      *
-     * @see https://opentelemetry.io/docs/specs/otel/configuration/sdk/
+     * @see https://github.com/open-telemetry/opentelemetry-specification/blob/v1.63.0/specification/configuration/sdk.md
      */
     public static function loadFile(
         string|array $configFile,
@@ -69,7 +69,7 @@ final class Config {
      * @return ConfigurationResult created SDK components
      * @throws Exception if the configuration is invalid
      *
-     * @see https://opentelemetry.io/docs/specs/otel/configuration/sdk/
+     * @see https://github.com/open-telemetry/opentelemetry-specification/blob/v1.63.0/specification/configuration/sdk.md
      */
     public static function load(
         array $config,
