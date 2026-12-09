@@ -517,7 +517,7 @@ final class OpenTelemetryConfiguration implements ComponentProvider {
         foreach ($properties['tracer_provider']['tracer_configurator/development']['tracers'] as $tracerConfigurator) {
             $builder->withRule($this->createTracerConfigurator($tracerConfigurator['config'] ?? []), name: $tracerConfigurator['name']);
         }
-        $tracerProviderBuilder->setTracerConfigurator($builder->toConfigurator());
+        $tracerProviderBuilder->setTracerConfigurator($builder->toConfigurator($logger));
 
         // </editor-fold>
 
@@ -573,7 +573,7 @@ final class OpenTelemetryConfiguration implements ComponentProvider {
         foreach ($properties['meter_provider']['meter_configurator/development']['meters'] as $meterConfigurator) {
             $builder->withRule($this->createMeterConfigurator($meterConfigurator['config'] ?? []), name: $meterConfigurator['name']);
         }
-        $meterProviderBuilder->setMeterConfigurator($builder->toConfigurator());
+        $meterProviderBuilder->setMeterConfigurator($builder->toConfigurator($logger));
 
         // </editor-fold>
 
@@ -596,7 +596,7 @@ final class OpenTelemetryConfiguration implements ComponentProvider {
         foreach ($properties['logger_provider']['logger_configurator/development']['loggers'] as $loggerConfigurator) {
             $builder->withRule($this->createLoggerConfigurator($loggerConfigurator['config'] ?? []), name: $loggerConfigurator['name']);
         }
-        $loggerProviderBuilder->setLoggerConfigurator($builder->toConfigurator());
+        $loggerProviderBuilder->setLoggerConfigurator($builder->toConfigurator($logger));
 
         // </editor-fold>
 
