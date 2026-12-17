@@ -56,8 +56,9 @@ final class SpanExporterLoaderOtlp implements EnvComponentLoader {
         $endpoint = $format
             ? $env->string('OTEL_EXPORTER_OTLP_TRACES_ENDPOINT') ?? rtrim($env->string('OTEL_EXPORTER_OTLP_ENDPOINT') ?? 'http://localhost:4318', '/') . '/v1/traces'
             : $env->string('OTEL_EXPORTER_OTLP_TRACES_ENDPOINT') ?? $env->string('OTEL_EXPORTER_OTLP_ENDPOINT') ?? 'http://localhost:4317';
-        $compression = match ($env->enum('OTEL_EXPORTER_OTLP_TRACES_COMPRESSION', ['gzip', 'none']) ?? $env->enum('OTEL_EXPORTER_OTLP_COMPRESSION', ['gzip', 'none'])) {
+        $compression = match ($env->enum('OTEL_EXPORTER_OTLP_TRACES_COMPRESSION', ['gzip', 'zstd', 'none']) ?? $env->enum('OTEL_EXPORTER_OTLP_COMPRESSION', ['gzip', 'zstd', 'none'])) {
             'gzip' => 'gzip',
+            'zstd' => 'zstd',
             default => null,
         };
         $headers = $env->map('OTEL_EXPORTER_OTLP_TRACES_HEADERS') ?? $env->map('OTEL_EXPORTER_OTLP_HEADERS') ?? [];

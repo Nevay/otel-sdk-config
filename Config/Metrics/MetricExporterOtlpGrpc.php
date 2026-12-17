@@ -49,7 +49,7 @@ final class MetricExporterOtlpGrpc implements ComponentProvider {
      *         value: string,
      *     }>,
      *     headers_list: ?string,
-     *     compression: 'gzip'|'none'|null,
+     *     compression: 'gzip'|'zstd'|'none'|null,
      *     max_request_size: int<0, max>,
      *     max_response_size: int<1, max>,
      *     timeout: int<0, max>,
@@ -84,6 +84,7 @@ final class MetricExporterOtlpGrpc implements ComponentProvider {
             endpoint: Uri\Http::new($properties['endpoint']),
             compression: match ($properties['compression']) {
                 'gzip' => 'gzip',
+                'zstd' => 'zstd',
                 'none', null => null,
             },
             headers: Util::parseMapList($properties['headers'], $properties['headers_list']),
@@ -127,7 +128,7 @@ final class MetricExporterOtlpGrpc implements ComponentProvider {
                     ->end()
                 ->end()
                 ->scalarNode('headers_list')->defaultNull()->validate()->always(Util::ensureString())->end()->end()
-                ->enumNode('compression')->values(['gzip', 'none'])->defaultNull()->end()
+                ->enumNode('compression')->values(['gzip', 'zstd', 'none'])->defaultNull()->end()
                 ->integerNode('max_request_size')->min(0)->defaultValue(67108864)->end()
                 ->integerNode('max_response_size')->min(1)->defaultValue(4194304)->end()
                 ->integerNode('timeout')->min(0)->defaultValue(10000)->end()
