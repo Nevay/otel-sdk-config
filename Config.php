@@ -47,6 +47,7 @@ final class Config {
      * @throws Exception if the configuration is invalid
      *
      * @see https://github.com/open-telemetry/opentelemetry-specification/blob/v1.63.0/specification/configuration/sdk.md
+     * @see https://github.com/open-telemetry/opentelemetry-configuration/blob/v1.2.0/opentelemetry_configuration.json
      */
     public static function loadFile(
         string|array $configFile,

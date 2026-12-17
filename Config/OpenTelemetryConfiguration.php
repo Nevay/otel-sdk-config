@@ -209,6 +209,8 @@ final class OpenTelemetryConfiguration implements ComponentProvider {
      *     },
      *     distribution: list<ComponentPlugin<DistributionConfiguration>>,
      * } $properties
+     *
+     * @see https://github.com/open-telemetry/opentelemetry-configuration/blob/v1.2.0/opentelemetry_configuration.json
      */
     public function createPlugin(array $properties, Context $context): ConfigurationResult {
         $logLevel = $properties['log_level'];
