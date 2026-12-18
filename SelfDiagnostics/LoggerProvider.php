@@ -31,4 +31,3 @@ final class LoggerProvider implements LoggerProviderInterface {
         return $this->loggerProvider->forceFlush($cancellation);
     }
 }
-

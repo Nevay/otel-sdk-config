@@ -26,4 +26,3 @@ final class ReusedPersistentComponentPlugin implements ComponentPlugin {
         return $this->instance;
     }
 }
-
