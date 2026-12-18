@@ -1,8 +1,8 @@
 <?php declare(strict_types=1);
 namespace Nevay\OTelSDK\Configuration\Config\Trace;
 
-use Nevay\OTelSDK\Trace\Sampler\Composable\ComposableSampler;
 use Nevay\OTelSDK\Trace\Sampler\Composable\ComposableProbabilitySampler;
+use Nevay\OTelSDK\Trace\Sampler\Composable\ComposableSampler;
 use OpenTelemetry\API\Configuration\Config\ComponentProvider;
 use OpenTelemetry\API\Configuration\Config\ComponentProviderRegistry;
 use OpenTelemetry\API\Configuration\Context;

@@ -4,6 +4,4 @@ namespace Nevay\OTelSDK\Configuration\ConfigEnv\Attributes;
 use Attribute;
 
 #[Attribute(Attribute::TARGET_CLASS)]
-final class AssociateWithSimpleSpanProcessor {
-
-}
+final class AssociateWithSimpleSpanProcessor {}

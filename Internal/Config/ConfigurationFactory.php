@@ -135,7 +135,7 @@ final class ConfigurationFactory {
             new SubstitutionNormalization($envReader),
         ];
 
-        $builder = new class extends NodeBuilder {
+        $builder = new class() extends NodeBuilder {
             public function node(?string $name, string $type): NodeDefinition {
                 return parent::node($name, $type)->setPathSeparator("\0.");
             }

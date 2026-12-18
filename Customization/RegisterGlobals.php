@@ -1,8 +1,8 @@
 <?php declare(strict_types=1);
 namespace Nevay\OTelSDK\Configuration\Customization;
 
-use Nevay\OTelSDK\Configuration\Customization;
 use Nevay\OTelSDK\Configuration\ConfigurationResult;
+use Nevay\OTelSDK\Configuration\Customization;
 use OpenTelemetry\API\Configuration\Context;
 use OpenTelemetry\API\Globals;
 use OpenTelemetry\API\Instrumentation\Configurator;

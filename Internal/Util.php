@@ -136,7 +136,7 @@ final class Util {
     }
 
     public static function ensureString(): Closure {
-        return static function (mixed $value): ?string {
+        return static function(mixed $value): ?string {
             if ($value === null) {
                 return null;
             }
