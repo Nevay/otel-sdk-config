@@ -50,7 +50,13 @@ use Throwable;
     $scope = $context->activate();
     try {
         if (($configFile = $env->string('OTEL_CONFIG_FILE')) !== null) {
-            Config::loadFile(Util::makePathAbsolute($configFile), envReader: $envReader, customization: $customization);
+            $configFile = Util::makePathAbsolute($configFile);
+            // The parse cache is opt-in: the variable names the cache file
+            // itself, absolutized like the config file; a null value resolves
+            // to no cache. The parent-directory check lives in
+            // ConfigurationFactory::parseFile(), where it stays unit-testable.
+            $cacheFile = Util::makePathAbsolute($env->string('OTEL_PHP_CONFIG_CACHE_FILE'));
+            Config::loadFile($configFile, cacheFile: $cacheFile, envReader: $envReader, customization: $customization);
         } elseif ($env->bool('OTEL_PHP_AUTOLOAD_ENABLED')) {
             Config::loadFromEnv(envReader: $envReader, customization: $customization);
         }
