@@ -21,6 +21,7 @@ use Nevay\OTelSDK\Configuration\Env\EnvReader;
 use Nevay\OTelSDK\Configuration\Internal\ConfigEnv\DebugEnvReader;
 use Nevay\OTelSDK\Configuration\Internal\ConfigEnv\EnvComponentLoaderRegistry;
 use Nevay\OTelSDK\Configuration\Internal\ConfigEnv\EnvResolver;
+use Nevay\OTelSDK\Configuration\Internal\ContextBuilder;
 use Nevay\OTelSDK\Configuration\Internal\DistributionRegistry;
 use Nevay\OTelSDK\Configuration\Internal\Util;
 use Nevay\OTelSDK\Configuration\SelfDiagnostics;
@@ -98,7 +99,7 @@ final class EnvConfiguration implements ComponentPlugin {
         $customization = $context->getExtension(Customization::class);
 
         $env = new EnvResolver(new DebugEnvReader($envReader, $logger), $logger);
-        $context = new Context(logger: $logger);
+        $context = $context->withLogger($logger);
 
         $propagator = self::propagator($env, $registry, $context);
         $responsePropagator = self::responsePropagator($env, $registry, $context);
@@ -126,7 +127,8 @@ final class EnvConfiguration implements ComponentPlugin {
         $meterProvider = new MeterProvider();
         $loggerProvider = new LoggerProvider();
 
-        $context = new Context(
+        $context = ContextBuilder::build(
+            $context,
             tracerProvider: new SelfDiagnostics\TracerProvider($tracerProvider),
             meterProvider: new SelfDiagnostics\MeterProvider($meterProvider),
             loggerProvider: new SelfDiagnostics\LoggerProvider($loggerProvider),

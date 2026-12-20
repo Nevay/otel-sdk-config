@@ -9,6 +9,7 @@ use Nevay\OTelSDK\Configuration\Env\EnvSourceReader;
 use Nevay\OTelSDK\Configuration\Env\PhpIniEnvSource;
 use Nevay\OTelSDK\Configuration\Env\ServerEnvSource;
 use Nevay\OTelSDK\Configuration\Internal\Config\ConfigurationFactory;
+use Nevay\OTelSDK\Configuration\Internal\ConfigurationExtension;
 use Nevay\OTelSDK\Configuration\Internal\File\FileMetadata;
 use Nevay\SPI\ServiceLoader;
 use OpenTelemetry\API\Configuration\Config\ComponentProvider;
@@ -88,6 +89,9 @@ final class Config {
             $context = $context->withExtension($customization, Customization::class);
         }
         foreach ($extensions as $extension) {
+            $context = $context->withExtension($extension);
+        }
+        foreach (ServiceLoader::load(ConfigurationExtension::class) as $extension) {
             $context = $context->withExtension($extension);
         }
 

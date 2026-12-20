@@ -1,13 +1,8 @@
 <?php declare(strict_types=1);
 namespace Nevay\OTelSDK\Configuration\Config\Trace;
 
-use Amp\Http\Client\Connection\DefaultConnectionFactory;
-use Amp\Http\Client\Connection\UnlimitedConnectionPool;
-use Amp\Http\Client\HttpClientBuilder;
-use Amp\Socket\Certificate;
-use Amp\Socket\ClientTlsContext;
-use Amp\Socket\ConnectContext;
 use League\Uri;
+use Nevay\OTelSDK\Configuration\Internal\SharedHttpClient;
 use Nevay\OTelSDK\Configuration\Internal\Util;
 use Nevay\OTelSDK\Otlp\OtlpHttpSpanExporter;
 use Nevay\OTelSDK\Otlp\ProtobufFormat;
@@ -50,18 +45,7 @@ final class SpanExporterOtlpHttp implements ComponentProvider {
      * } $properties
      */
     public function createPlugin(array $properties, Context $context): SpanExporter {
-        $tlsContext = new ClientTlsContext();
-        if ($clientCertificate = $properties['tls']['cert_file']) {
-            $tlsContext = $tlsContext->withCertificate(new Certificate($clientCertificate, $properties['tls']['key_file']));
-        }
-        if ($certificate = $properties['tls']['ca_file']) {
-            $tlsContext = $tlsContext->withCaFile($certificate);
-        }
-
-        $client = (new HttpClientBuilder())
-            ->retry(0)
-            ->usingPool(new UnlimitedConnectionPool(new DefaultConnectionFactory(connectContext: (new ConnectContext())->withTlsContext($tlsContext))))
-            ->build();
+        $client = $context->getExtension(SharedHttpClient::class)->get($properties['tls']['ca_file'], $properties['tls']['cert_file'], $properties['tls']['key_file']);
 
         return new OtlpHttpSpanExporter(
             client: $client,

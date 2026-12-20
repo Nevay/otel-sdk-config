@@ -22,6 +22,7 @@ use Nevay\OTelSDK\Configuration\Distribution\OTelSDKConfiguration;
 use Nevay\OTelSDK\Configuration\Internal\Config\ArrayInstrumentationConfiguration;
 use Nevay\OTelSDK\Configuration\Internal\Config\PersistentState;
 use Nevay\OTelSDK\Configuration\Internal\ConfigurationRegistry;
+use Nevay\OTelSDK\Configuration\Internal\ContextBuilder;
 use Nevay\OTelSDK\Configuration\Internal\DistributionRegistry;
 use Nevay\OTelSDK\Configuration\Internal\File\FileMetadata;
 use Nevay\OTelSDK\Configuration\Internal\ProxyResponsePropagator;
@@ -226,7 +227,7 @@ final class OpenTelemetryConfiguration implements ComponentProvider {
         $configFile = $context->getExtension(FileMetadata::class);
         $customization = $context->getExtension(Customization::class);
 
-        $context = new Context(logger: $logger);
+        $context = $context->withLogger($logger);
 
         $propagator = new ProxyTextMapPropagator();
         $responsePropagator = new ProxyResponsePropagator();
@@ -270,7 +271,8 @@ final class OpenTelemetryConfiguration implements ComponentProvider {
         $meterProvider = new MeterProvider();
         $loggerProvider = new LoggerProvider();
 
-        $context = new Context(
+        $context = ContextBuilder::build(
+            $context,
             tracerProvider: new SelfDiagnostics\TracerProvider($tracerProvider),
             meterProvider: new SelfDiagnostics\MeterProvider($meterProvider),
             loggerProvider: new SelfDiagnostics\LoggerProvider($loggerProvider),

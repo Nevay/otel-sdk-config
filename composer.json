@@ -23,6 +23,8 @@
         "tbachert/spi": "^0.2 || ^1.0"
     },
     "suggest": {
+        "amphp/http-client": "Enables the shared HttpClient of the OTLP exporters",
+        "amphp/socket": "Enables the TLS parameters of the shared HttpClient of the OTLP exporters",
         "ext-yaml": "Allows loading config from yaml files",
         "symfony/yaml": "Allows loading config from yaml files"
     },

@@ -1,13 +1,8 @@
 <?php declare(strict_types=1);
 namespace Nevay\OTelSDK\Configuration\Config\Logs;
 
-use Amp\Http\Client\Connection\DefaultConnectionFactory;
-use Amp\Http\Client\Connection\UnlimitedConnectionPool;
-use Amp\Http\Client\HttpClientBuilder;
-use Amp\Socket\Certificate;
-use Amp\Socket\ClientTlsContext;
-use Amp\Socket\ConnectContext;
 use League\Uri;
+use Nevay\OTelSDK\Configuration\Internal\SharedHttpClient;
 use Nevay\OTelSDK\Configuration\Internal\Util;
 use Nevay\OTelSDK\Logs\LogRecordExporter;
 use Nevay\OTelSDK\Otlp\OtlpHttpLogRecordExporter;
@@ -50,18 +45,7 @@ final class LogRecordExporterOtlpHttp implements ComponentProvider {
      * } $properties
      */
     public function createPlugin(array $properties, Context $context): LogRecordExporter {
-        $tlsContext = new ClientTlsContext();
-        if ($clientCertificate = $properties['tls']['cert_file']) {
-            $tlsContext = $tlsContext->withCertificate(new Certificate($clientCertificate, $properties['tls']['key_file']));
-        }
-        if ($certificate = $properties['tls']['ca_file']) {
-            $tlsContext = $tlsContext->withCaFile($certificate);
-        }
-
-        $client = (new HttpClientBuilder())
-            ->retry(0)
-            ->usingPool(new UnlimitedConnectionPool(new DefaultConnectionFactory(connectContext: (new ConnectContext())->withTlsContext($tlsContext))))
-            ->build();
+        $client = $context->getExtension(SharedHttpClient::class)->get($properties['tls']['ca_file'], $properties['tls']['cert_file'], $properties['tls']['key_file']);
 
         return new OtlpHttpLogRecordExporter(
             client: $client,

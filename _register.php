@@ -2,12 +2,17 @@
 namespace Nevay\OTelSDK\Configuration;
 
 use Nevay\OTelSDK\Configuration\Env\EnvSourceProvider;
+use Nevay\OTelSDK\Configuration\Internal\ConfigurationExtension;
+use Nevay\OTelSDK\Configuration\Internal\SharedHttpClient;
 use Nevay\SPI\ServiceLoader;
 use OpenTelemetry\API\Configuration\Config\ComponentProvider;
 use OpenTelemetry\API\Configuration\ConfigEnv\EnvComponentLoader;
 
 ServiceLoader::register(EnvSourceProvider::class, Env\SymfonyDotenvProvider::class);
 ServiceLoader::register(EnvSourceProvider::class, Env\VlucasPhpdotenvProvider::class);
+
+
+ServiceLoader::register(ConfigurationExtension::class, SharedHttpClient::class);
 
 
 ServiceLoader::register(ComponentProvider::class, Config\Instrumentation\InstrumentationConfigurationCode::class);

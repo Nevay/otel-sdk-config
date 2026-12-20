@@ -1,13 +1,8 @@
 <?php declare(strict_types=1);
 namespace Nevay\OTelSDK\Configuration\ConfigEnv\Trace;
 
-use Amp\Http\Client\Connection\DefaultConnectionFactory;
-use Amp\Http\Client\Connection\UnlimitedConnectionPool;
-use Amp\Http\Client\HttpClientBuilder;
-use Amp\Socket\Certificate;
-use Amp\Socket\ClientTlsContext;
-use Amp\Socket\ConnectContext;
 use League\Uri;
+use Nevay\OTelSDK\Configuration\Internal\SharedHttpClient;
 use Nevay\OTelSDK\Configuration\Internal\Util;
 use Nevay\OTelSDK\Otlp\OtlpGrpcSpanExporter;
 use Nevay\OTelSDK\Otlp\OtlpHttpSpanExporter;
@@ -32,21 +27,9 @@ use const PHP_URL_SCHEME;
 final class SpanExporterLoaderOtlp implements EnvComponentLoader {
 
     public function load(EnvResolver $env, EnvComponentLoaderRegistry $registry, Context $context): SpanExporter {
-        $tlsContext = new ClientTlsContext();
-        if ($clientCertificate = $env->string('OTEL_EXPORTER_OTLP_TRACES_CLIENT_CERTIFICATE') ?? $env->string('OTEL_EXPORTER_OTLP_CLIENT_CERTIFICATE')) {
-            $tlsContext = $tlsContext->withCertificate(new Certificate(
-                Util::makePathAbsolute($clientCertificate),
-                Util::makePathAbsolute($env->string('OTEL_EXPORTER_OTLP_TRACES_CLIENT_KEY') ?? $env->string('OTEL_EXPORTER_OTLP_CLIENT_KEY')),
-            ));
-        }
-        if ($certificate = $env->string('OTEL_EXPORTER_OTLP_TRACES_CERTIFICATE') ?? $env->string('OTEL_EXPORTER_OTLP_CERTIFICATE')) {
-            $tlsContext = $tlsContext->withCaFile(Util::makePathAbsolute($certificate));
-        }
-
-        $client = (new HttpClientBuilder())
-            ->retry(0)
-            ->usingPool(new UnlimitedConnectionPool(new DefaultConnectionFactory(connectContext: (new ConnectContext())->withTlsContext($tlsContext))))
-            ->build();
+        $clientCertificate = $env->string('OTEL_EXPORTER_OTLP_TRACES_CLIENT_CERTIFICATE') ?? $env->string('OTEL_EXPORTER_OTLP_CLIENT_CERTIFICATE');
+        $clientKey = $env->string('OTEL_EXPORTER_OTLP_TRACES_CLIENT_KEY') ?? $env->string('OTEL_EXPORTER_OTLP_CLIENT_KEY');
+        $certificate = $env->string('OTEL_EXPORTER_OTLP_TRACES_CERTIFICATE') ?? $env->string('OTEL_EXPORTER_OTLP_CERTIFICATE');
 
         $format = match ($env->enum('OTEL_EXPORTER_OTLP_TRACES_PROTOCOL', ['http/protobuf', 'http/json', 'grpc']) ?? $env->enum('OTEL_EXPORTER_OTLP_PROTOCOL', ['http/protobuf', 'http/json', 'grpc']) ?? 'http/protobuf') {
             'http/protobuf' => ProtobufFormat::Protobuf,
@@ -72,6 +55,8 @@ final class SpanExporterLoaderOtlp implements EnvComponentLoader {
 
             $endpoint = $scheme . '://' . $endpoint;
         }
+
+        $client = $context->getExtension(SharedHttpClient::class)->get(Util::makePathAbsolute($certificate), Util::makePathAbsolute($clientCertificate), Util::makePathAbsolute($clientKey));
 
         return $format
             ? new OtlpHttpSpanExporter(
