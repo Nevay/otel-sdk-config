@@ -5,10 +5,10 @@ use Nevay\OTelSDK\Configuration\ConfigurationResult;
 use Nevay\OTelSDK\Configuration\Customization;
 use Nevay\OTelSDK\Configuration\Internal\HookCountingManager;
 use OpenTelemetry\API\Configuration\ConfigProperties;
+use OpenTelemetry\API\Configuration\Context;
 use OpenTelemetry\API\Instrumentation\AutoInstrumentation;
 use OpenTelemetry\API\Instrumentation\AutoInstrumentation\HookManagerInterface;
 use OpenTelemetry\API\Instrumentation\AutoInstrumentation\Instrumentation;
-use OpenTelemetry\Config\SDK\Configuration\Context;
 use Throwable;
 
 /**
